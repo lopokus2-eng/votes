@@ -147,7 +147,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 .back .logo{position:absolute;inset:14.33% 0 0;display:grid;place-content:center;text-align:center;color:var(--lime);font-size:calc(var(--u)*300);line-height:.8;font-variation-settings:'wdth' 47}
 .slot.sel .front .bg{box-shadow:0 0 0 calc(var(--u)*49) var(--lime),0 calc(var(--u)*40) calc(var(--u)*90) rgba(0,0,0,.45)}
 /* the choice: description + a real radio under every card */
-.vid{cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:2px 0 10px;padding:9px 16px 9px 13px;min-height:40px;border-radius:999px;border:1px solid rgba(223,254,2,.55);color:var(--lime);font:600 13px/1 Geist,system-ui,sans-serif;text-decoration:none;background:rgba(223,254,2,.06);transition:background .2s,color .2s}.vid svg{width:11px;height:11px;fill:currentColor}.vid:hover,.vid:focus-visible{background:var(--lime);color:var(--ink);outline:none}
+.vid{cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 16px 9px 13px;min-height:40px;border-radius:999px;border:1px solid rgba(223,254,2,.55);color:var(--lime);font:600 13px/1 Geist,system-ui,sans-serif;text-decoration:none;background:rgba(223,254,2,.06);transition:background .2s,color .2s}.vid svg{width:11px;height:11px;fill:currentColor}.vid:hover,.vid:focus-visible{background:var(--lime);color:var(--ink);outline:none}
 .vm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
 .vm.on{opacity:1;pointer-events:auto}
 .vm figure{margin:0;display:grid;gap:12px;justify-items:center;transform:scale(.94);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -155,8 +155,8 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 .vm video{display:block;height:min(80vh,calc((100vw - 40px)*16/9));aspect-ratio:9/16;max-width:100%;border-radius:22px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(223,254,2,.35)}
 .vm figcaption{font-size:14px;color:#e3e6ef;text-align:center;max-width:42ch}
 .vm .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--lime);color:var(--ink);font:600 22px/1 Geist,system-ui,sans-serif;cursor:pointer}
-.desc{margin:16px 0 0;font-size:14px;line-height:1.35;color:#e3e6ef;text-align:center;max-width:100%;min-height:2.7em}
-.pick{margin-top:12px;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:#cfd3df;font:400 14px Geist,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.desc{margin:24px 0 0;padding:0 4px;font-size:14px;line-height:1.35;color:#e3e6ef;text-align:center;max-width:100%;min-height:2.7em}
+.pick{margin-top:18px;white-space:nowrap;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:#cfd3df;font:400 14px Geist,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
 .pick i{width:26px;height:26px;border-radius:50%;border:2px solid #8b90a0;display:grid;place-items:center;transition:all .2s}
 .pick i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .2s}
 .slot:hover .pick i{border-color:#fff}
