@@ -71,7 +71,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
       <p class="kick"><i aria-hidden="true"></i>Devils Voice · évzáró adás</p>
       <h2 class="nk" id="introT">A 2026-os<br><em>United-év</em><br>szavazás</h2>
       <p class="lead">Szavazz az év legjobbjaira és legrosszabbjaira: az év játékosára, góljára, igazolására, de a legszomorúbb pillanatra és a Citromdíjra is. Az eredményt élőben hirdetjük ki az adásban.</p>
-      <ul><li>11 kérdés</li><li>kb. 3 perc</li><li>e-mail címenként egy szavazat</li></ul>
+      <ul><li>10 kérdés</li><li>kb. 3 perc</li><li>e-mail címenként egy szavazat</li></ul>
       <button class="btn go cta" id="start" type="button">Kezdjük</button>
       <p class="fine">A szavazat beküldéséhez e-mail cím kell. <button type="button" data-privacy>Adatkezelési tájékoztató</button></p>
     </div>
@@ -108,7 +108,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
   <section class="stage" id="stage">
     <div id="packWrap">
       <button class="pack" id="pack" type="button" aria-label="Csomag kibontása"><span class="body"></span><span class="top"></span><span class="sheen"></span><span class="logo nk" aria-hidden="true"><span>Voice</span><span>of us</span></span></button>
-      <p class="hint" id="hint">Bontsd ki a csomagot: 11 kategória, kártyánként egy szavazat</p>
+      <p class="hint" id="hint">Bontsd ki a csomagot: 10 kategória, kártyánként egy szavazat</p>
     </div>
 
 <style>
@@ -235,7 +235,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 <h4>Ki kezeli az adataidat?</h4>
 <p>Adatkezelő: <b data-ctrl="name">Kátay Hunor (Voice of Us)</b>. Kapcsolat adatvédelmi ügyekben: <a data-ctrl="mail" href="mailto:voiceofushungary@gmail.com">voiceofushungary@gmail.com</a></p>
 <h4>Milyen adatokat kezelünk?</h4>
-<ul><li>az e-mail címedet,</li><li>a 11 kérdésre adott szavazataidat,</li><li>azt, hogy kérsz-e hírlevelet,</li><li>a beküldés időpontját.</li></ul>
+<ul><li>az e-mail címedet,</li><li>a kérdésekre adott szavazataidat,</li><li>azt, hogy kérsz-e hírlevelet,</li><li>a beküldés időpontját.</li></ul>
 <p>Nevet, telefonszámot, címet nem kérünk. Hirdetési vagy követő sütit az oldal nem használ.</p>
 <h4>Mire használjuk?</h4>
 <p><b>1. A szavazás lebonyolítására.</b> Az e-mail cím azért kell, hogy egy ember egyszer szavazzon. Az eredményt csak összesítve, név és e-mail cím nélkül mutatjuk be az adásban és a csatornáinkon. Jogalap: a hozzájárulásod (GDPR 6. cikk (1) a)). Ezeket az adatokat <b data-ctrl="until">2027. január 31-ig</b> őrizzük, utána az e-mail címet töröljük, a szavazatok csak névtelen összesítésként maradnak meg.</p>
@@ -287,11 +287,6 @@ const Q = [
     {p:'yoro',n:"Yoro 7'",d:'Kiállítás 7 perc után Pochettino első meccsén az Anfielden; a PL később visszavonta a pirosat'},
     {h:'0–4 Brentford',sub:'7 mutatóban jobbak',tag:'4 lövés, 4 gól',d:'0–4 otthon a Brentford ellen, pedig 7 mutatóban jobbak voltunk',hs:185},
     {h:"96' Everton",sub:'Maitland-Niles',tag:'2–2',d:'Maitland-Niles a 96. percben a felső sarokba bombáz',hs:250}] },
-  { q:'A 2026-os naptári év legnagyobb védése?', o:[
-    {p:'lammens',n:'Newcastle',d:'Duplavédés a Newcastle ellen elveszített bajnokin (12.02.)'},
-    {p:'lammens',n:'Brentford',d:'Schade ziccere a Brentford ellen elveszített bajnokin (11.28.)'},
-    {p:'lammens',n:'Leeds',d:'Lábbal a Leeds ellen otthon elveszített bajnokin (04.13.)'},
-    {p:'lammens',n:'Igor Thiago',d:'Ziccer a 2–1-re megnyert bajnokin (04.27.)'}] },
   { q:'Melyik sportigazgató lenne a legalkalmasabb Wilcox helyére?', bonus:true, o:[
     {h:'Mitchell',sub:'Paul',tag:'Sportigazgató',hs:280},
     {h:'Vivell',sub:'Christopher',tag:'Sportigazgató',hs:300},
@@ -304,8 +299,8 @@ const $ = (id) => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row = $('row'), pack = $('pack');
 let qi = 0, answers = {};
-try { answers = JSON.parse(localStorage.getItem('vou-best-2026') || '{}'); } catch(e){}
-const save = () => { try { localStorage.setItem('vou-best-2026', JSON.stringify(answers)); } catch(e){} };
+try { answers = JSON.parse(localStorage.getItem('vou-best-2026b') || '{}'); } catch(e){}
+const save = () => { try { localStorage.setItem('vou-best-2026b', JSON.stringify(answers)); } catch(e){} };
 const label = (o) => o.n ? o.n : o.h;
 const qName = (i) => Q[i].bonus ? '+1. bónuszkérdés' : `${i + 1}. kérdés` + (Q[i].award ? ` · ${Q[i].award}` : '');
 
@@ -554,14 +549,14 @@ function wireSend(){
     e.preventDefault();
     const msg = $('sendMsg'), btn = $('sendBtn'), email = $('em').value.trim().toLowerCase();
     const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + (c || ''); };
-    if (!allDone()) return say('Előbb mind a 11 kérdésre szavazz.', 'err');
+    if (!allDone()) return say('Előbb minden kérdésre szavazz.', 'err');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { $('em').focus(); return say('Adj meg egy érvényes e-mail címet.', 'err'); }
     if (!$('ok1').checked) return say('A beküldéshez fogadd el az adatkezelési tájékoztatót.', 'err');
     if ($('hp').value) return say('Köszönjük!', 'ok');
     btn.disabled = true; say('Küldés…');
     try {
       const r = await fetch(SUPA_URL + '/rest/v1/votes', { method:'POST', headers:{ apikey:SUPA_KEY, 'Content-Type':'application/json', Prefer:'return=minimal' },
-        body: JSON.stringify({ email, answers: Q.map((q, i) => answers[i]), newsletter: $('ok2').checked, privacy_version: PRIVACY_V }) });
+        body: JSON.stringify({ email, answers: (a => (a.splice(9, 0, null), a))(Q.map((q, i) => answers[i])), newsletter: $('ok2').checked, privacy_version: PRIVACY_V }) });
       if (r.status === 201 || r.status === 204) {
         sent = { email, at: Date.now() }; try { localStorage.setItem('vou-sent-2026', JSON.stringify(sent)); } catch(e){}
         f.outerHTML = sendBox(); $('question').textContent = 'Köszönjük a szavazatod!'; $('summary').querySelectorAll('li button').forEach(b => b.remove());
