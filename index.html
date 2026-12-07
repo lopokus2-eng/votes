@@ -155,6 +155,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 .vm video{display:block;height:min(80vh,calc((100vw - 40px)*16/9));aspect-ratio:9/16;max-width:100%;border-radius:22px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(223,254,2,.35)}
 .vm figcaption{font-size:14px;color:#e3e6ef;text-align:center;max-width:42ch}
 .vm .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--lime);color:var(--ink);font:600 22px/1 Geist,system-ui,sans-serif;cursor:pointer}
+.row.nod .desc,.row.nod .novid{display:none}.row.nod .pick{margin-top:22px}
 .desc{margin:24px 0 0;padding:0 4px;font-size:14px;line-height:1.35;color:#e3e6ef;text-align:center;max-width:100%;min-height:2.7em}
 .pick{margin-top:18px;white-space:nowrap;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:#cfd3df;font:400 14px Geist,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
 .pick i{width:26px;height:26px;border-radius:50%;border:2px solid #8b90a0;display:grid;place-items:center;transition:all .2s}
@@ -404,7 +405,7 @@ const qIndexNo = (q) => Q.indexOf(q) + 1;
 function build(){
   S.forEach(s => s.draw?.lose?.());
   const q = Q[qi];
-  row.className = 'row on' + (q.o.length > 4 ? ' five' : '') + (q.lemon ? ' lemon' : '');
+  row.className = 'row on' + (q.o.length > 4 ? ' five' : '') + (q.lemon ? ' lemon' : '') + (q.o.some(o => o.d) ? '' : ' nod');
   row.innerHTML = q.o.map((o, i) => cardHTML(o, i, q)).join('');
   S = [...row.querySelectorAll('.slot')].map((el, i) => ({ el, i, c3: el.querySelector('.c3'), draw: holo(el.querySelector('canvas'), q.lemon ? 1 : 0), tx:0, ty:0, x:0, y:0, hover:0, hv:0, flip:180, show:false }));
   S.forEach(s => {
