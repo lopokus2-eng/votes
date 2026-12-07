@@ -361,25 +361,22 @@ void main(){
     c+=exp(-pow((uv.x*.8+uv.y-(.95+uTilt.x*1.1-uTilt.y*.6))*2.4,2.))*.16*vec3(1.,.9,.6);
     c+=g*.14*uH*vec3(1.,.9,.6);
   } else if(uM>1.5){
-    // glitter: silver sequins (48 across), each tilted at random, + fine sparkle and grain; uM>2.5 = gold leaf
-    bool gold=uM>2.5; float asp=uR.y/uR.x;
-    vec2 q=vec2(uv.x,uv.y*asp)*48.; float row=floor(q.y); q.x+=mod(row,2.)*.5;
-    vec2 cell=floor(q), f=fract(q)-.5; float d=length(f);
-    vec2 rn=(h2(cell+3.1)-.5)*1.1; float disc=smoothstep(.47,.43,d);
-    vec3 N=normalize(vec3(f*.45*.9*disc+rn*disc+(vec2(fbm(uv*6.+t),fbm(uv*6.-t+3.))-.5)*.3,1.)); lights(N,ndl,ndh);
-    vec3 base=gold?vec3(.86,.66,.28):vec3(.831,.839,.863);
-    float k=fract((uv.x*.5+uv.y*.7)*1.2+dot(rn,vec2(.6,.4))*.5+dot(uTilt,vec2(.9,.6))*1.3+t*.4);
-    vec3 film=mix(spec6(k*.9+.05),vec3(1.),.3)*1.15;
-    vec3 tint=gold?mix(vec3(1.,.82,.45),film,.18):mix(vec3(1.),film,.28+.4*step(.82,h1(cell+9.)));
-    c=base*tint*(.72+.42*ndl);
-    c*=mix(.8,1.,disc);
-    vec3 hl=gold?vec3(1.,.9,.62):vec3(1.);
-    c+=pow(ndh,60.)*(gold?.9:1.1)*disc*hl+pow(ndh,9.)*.12*hl;
-    vec2 sp=floor(uv*vec2(1.,asp)*120.); vec2 sr=h2(sp);
-    float tw=pow(max(sin(dot(sr-.5,uTilt)*24.+sr.x*30.+uT*1.6),0.),24.)*step(.9,h1(sp+7.));
-    c+=tw*(gold?vec3(1.,.9,.6):mix(vec3(1.),spec6(sr.y),.45))*1.;
-    c+=(h1(floor(uv*uR*.5)+fract(t))-.5)*.07;
-    c+=g*.14*uH*hl;
+    // prism foil: a grid of tiny four-sided pyramids (lozenges), each facet throwing a different rainbow colour
+    float asp=uR.y/uR.x; vec2 p=vec2(uv.x,uv.y*asp)*13.;
+    vec2 q=vec2(p.x+p.y,p.y-p.x)*.7071; vec2 f=fract(q)-.5;
+    vec2 nq=abs(f.x)>abs(f.y)?vec2(sign(f.x),0.):vec2(0.,sign(f.y));
+    vec2 nr=vec2(nq.x-nq.y,nq.x+nq.y)*.7071;
+    float edge=smoothstep(.5,.44,max(abs(f.x),abs(f.y)));
+    vec3 N=normalize(vec3(nr*.75,1.)); lights(N,ndl,ndh);
+    float k=fract(dot(nr,vec2(.12,.18))+(uv.x*.25+uv.y*.55)+dot(uTilt,vec2(1.,.75))+t*.3);
+    vec3 film=mix(spec6(.15+k*.7)*1.5,vec3(.2,.85,1.),.22);
+    float face=.5+.5*dot(nr,normalize(vec2(-.2+uTilt.x,.5-uTilt.y)));
+    c=mix(vec3(.06,.16,.34),film,.15+.85*face);
+    c=mix(c,vec3(.75,.9,1.),.06);
+    c*=mix(.55,1.,edge);
+    c+=pow(ndh,24.)*.55*face+pow(ndh,6.)*.08;
+    c+=(h1(floor(uv*uR*.5)+fract(t))-.5)*.05;
+    c+=g*.14*uH;
   } else {
     float e=1.2/uR.y; float hc=peel(uv);
     vec3 N=normalize(vec3(-(peel(uv+vec2(e,0.))-hc)/e*.012,(peel(uv+vec2(0.,e))-hc)/e*.012,1.)); lights(N,ndl,ndh);
