@@ -361,21 +361,24 @@ void main(){
     c+=exp(-pow((uv.x*.8+uv.y-(.95+uTilt.x*1.1-uTilt.y*.6))*2.4,2.))*.16*vec3(1.,.9,.6);
     c+=g*.14*uH*vec3(1.,.9,.6);
   } else if(uM>1.5){
-    // prism foil: a grid of tiny four-sided pyramids (lozenges), each facet throwing a different rainbow colour
-    float asp=uR.y/uR.x; vec2 p=vec2(uv.x,uv.y*asp)*46.;
-    vec2 q=vec2(p.x+p.y,p.y-p.x)*.7071; vec2 f=fract(q)-.5;
-    vec2 nq=abs(f.x)>abs(f.y)?vec2(sign(f.x),0.):vec2(0.,sign(f.y));
-    vec2 nr=vec2(nq.x-nq.y,nq.x+nq.y)*.7071;
-    float edge=smoothstep(.5,.4,max(abs(f.x),abs(f.y)));
-    vec3 N=normalize(vec3(nr*.75,1.)); lights(N,ndl,ndh);
-    float k=fract(dot(nr,vec2(.12,.18))+(uv.x*.25+uv.y*.55)+dot(uTilt,vec2(1.,.75))+t*.3);
-    vec3 film=mix(spec6(.15+k*.7)*1.5,vec3(.2,.85,1.),.22);
-    float face=.5+.5*dot(nr,normalize(vec2(-.2+uTilt.x,.5-uTilt.y)));
-    c=mix(vec3(.06,.16,.34),film,.15+.85*face);
-    c=mix(c,vec3(.75,.9,1.),.06);
-    c*=mix(.82,1.,edge);
-    c+=pow(ndh,24.)*.55*face+pow(ndh,6.)*.08;
-    c+=(h1(floor(uv*uR*.5)+fract(t))-.5)*.05;
+    // glitter-dot holo on copper, printed on paper: dense tiny dots, each catching a rainbow colour that drifts with tilt
+    float asp=uR.y/uR.x; vec2 p=vec2(uv.x,uv.y*asp)*56.;
+    vec2 cell=floor(p), o=h2(cell)*.56+.22; float d=length(fract(p)-o);
+    float rs=.2+.16*h1(cell+11.);
+    float dotm=smoothstep(rs,rs-.09,d), halo=smoothstep(rs+.22,rs,d);
+    float k=fract((uv.x*.55+uv.y*.75)*1.15+dot(uTilt,vec2(1.1,.8))+(h1(cell)-.5)*.28+t*.25);
+    vec3 col=mix(spec6(.04+k*.92)*1.9,vec3(1.),.08);
+    float fl=.35+.65*pow(.5+.5*sin(dot(h2(cell+5.)-.5,uTilt)*14.+h1(cell)*6.283+uT*.6),2.);
+    float paper=fbm(uv*vec2(1.,asp)*220.)*.6+fbm(vec2(uv.x*30.,uv.y*asp*380.))*.4;
+    vec3 N=normalize(vec3((fbm(uv*190.+1.)-.5)*.35,(fbm(uv*190.+7.)-.5)*.35,1.)); lights(N,ndl,ndh);
+    vec3 copper=mix(vec3(.56,.37,.31),vec3(.72,.5,.42),fbm(uv*4.+t));
+    copper=mix(copper,spec6(.04+k*.92),.1);
+    c=copper*(.82+.25*ndl);
+    c=mix(c,col*fl,dotm*.95);
+    c+=col*halo*fl*.18;
+    c*=.9+.18*paper;
+    c+=pow(ndh,18.)*.12;
+    c+=(h1(floor(uv*uR)+fract(t))-.5)*.06;
     c+=g*.14*uH;
   } else {
     float e=1.2/uR.y; float hc=peel(uv);
