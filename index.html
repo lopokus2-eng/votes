@@ -111,11 +111,11 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 
 <style>
 /* cards: unit --u = card width / 1085 (the Figma card frame) */
-.row{display:none;grid-auto-flow:column;grid-auto-columns:var(--cw);justify-content:center;column-gap:calc(var(--cw)*.13);row-gap:26px;--cw:min(17.5vw,250px)}
+.row{display:none;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:var(--cw);justify-content:center;column-gap:calc(var(--cw)*.13);row-gap:26px;--cw:min(17.5vw,250px)}
 .row.five{--cw:min(15vw,220px)}
 .row.on{display:grid}
-@media(max-width:720px){.row,.row.five{grid-auto-flow:row;grid-template-columns:repeat(2,var(--cw));--cw:min(42vw,220px)}}
-.slot{--u:calc(var(--cw)/1085);display:flex;flex-direction:column;align-items:center;position:relative}
+@media(max-width:720px){.row,.row.five{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(2,var(--cw));--cw:min(42vw,220px)}}
+.slot{--u:calc(var(--cw)/1085);display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;justify-items:center;align-items:start;position:relative}
 .tilt{width:var(--cw);aspect-ratio:1085/1801;perspective:calc(var(--cw)*3.7);cursor:pointer;outline:none}
 .tilt:focus-visible .bg{outline:3px solid #fff;outline-offset:4px}
 .c3{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
@@ -396,7 +396,7 @@ function cardHTML(o, i, q){
       <div class="c3"><div class="face front"><div class="bg"><canvas></canvas></div>${front}</div>
       <div class="face back"><div class="bg"></div><div class="logo nk" aria-hidden="true">Voice<br>of us</div></div></div>
     </div>
-    <p class="desc">${esc(o.d || '')}</p>${o.v ? `<button class="vid" type="button" data-v="${esc(o.v)}" data-t="${esc(label(o) + ' – ' + (o.d || ''))}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>Nézd meg a gólt</button>` : ''}
+    <p class="desc">${esc(o.d || '')}</p>${o.v ? `<button class="vid" type="button" data-v="${esc(o.v)}" data-t="${esc(label(o) + ' – ' + (o.d || ''))}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>Nézd meg a gólt</button>` : '<span class="novid"></span>'}
     <button class="pick" type="button" tabindex="-1"><i></i><span>${esc(label(o))}</span></button>
   </div>`;
 }
