@@ -28,7 +28,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 <style>
 .page{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4vw,52px) 16px 120px;overflow-x:clip}
 .q{text-align:center;max-width:980px;position:relative;z-index:5}
-@media(max-width:720px){.stage{margin-top:44px}}
+@media(max-width:720px){.stage{margin-top:44px}.pick{margin-bottom:26px}}
 .steps{display:flex;gap:6px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
 .steps button{width:28px;height:28px;border-radius:50%;border:1px solid #3a3d2a;background:transparent;color:#8d8f80;font:500 12px 'Geist Mono',monospace;cursor:pointer;padding:0}
 .steps button.done{background:var(--olive,#363D0A);border-color:#363D0A;color:var(--lime)}
@@ -112,7 +112,7 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 
 <style>
 /* cards: unit --u = card width / 1085 (the Figma card frame) */
-.row{display:none;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:var(--cw);justify-content:center;column-gap:calc(var(--cw)*.13);row-gap:26px;--cw:min(17.5vw,250px)}
+.row{display:none;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:var(--cw);justify-content:center;column-gap:calc(var(--cw)*.13);row-gap:0;--cw:min(17.5vw,250px)}
 .row.five{--cw:min(15vw,220px)}
 .row.on{display:grid}
 @media(max-width:720px){.row,.row.five{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(2,var(--cw));--cw:min(42vw,220px)}}
@@ -270,7 +270,7 @@ const Q = [
     {p:'bmth',n:'0–3 Bournemouth',f2:'0–3 Bmouth',ns:225,d:'Sima 0–3 a Bournemouth ellen otthon'},
     {p:'carrick',n:'Carrick menesztése',L:['Carrick','menesztése'],ns:185,d:'Menesztés a klubtörténet egyik legrosszabb szezonkezdete után'}] },
   { q:'A 2026-os naptári év legboldogabb pillanata?', o:[
-    {p:'bruno',n:'21. gólpassz',d:'Bruno rekordot jelentő 21. PL-gólpassza a 25/26-os szezonban'},
+    {p:'bruno',n:'21. asszisztja',ns:250,d:'Bruno rekordot jelentő 21. PL-gólpassza a 25/26-os szezonban'},
     {h:'2–3',sub:'Emirates Stadium',tag:'Fordítás',d:'2–3-as fordítás az Arsenal otthonában',hs:330},
     {h:'3–2',sub:'Liverpool ellen',tag:'Győzelem',d:'3–2-es győzelem a Liverpool ellen',hs:330},
     {h:'2–0',sub:'Manchester-derbi',tag:'Carrick első meccse',d:'2–0 a City ellen Carrick első meccsén',hs:330}] },
