@@ -463,14 +463,14 @@ function crystals(k){ const [l,t,w,r,m] = GELPOS[k % 4]; return `<img class="cry
 function peelSVG(k){
   // a twisting lemon-peel ribbon: yellow rind on one side, white pith on the other, flipping as it turns
   let r = (k + 7) * 9301 % 233280; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  const n = 160, A = 120 + rnd()*60, ph = rnd()*6.28, tw = .9 + rnd()*.35, W = 62 + rnd()*14, y0 = 330 + rnd()*120, tilt = -.22 + rnd()*.44;
-  const P = []; for (let i = 0; i <= n; i++){ const u = i / n, x = -260 + u * 1605, y = y0 + Math.sin(u * 6.6 + ph) * A + (x - 540) * tilt, c = Math.cos(u * tw * 6.283 + ph), w = W * (.42 + .58 * Math.abs(c)); P.push([x, y, w, c]); }
+  const n = 160, A = 60 + rnd()*30, ph = rnd()*6.28, tw = .9 + rnd()*.35, W = 34 + rnd()*8, y0 = 300 + rnd()*90, tilt = -.22 + rnd()*.44;
+  const P = []; for (let i = 0; i <= n; i++){ const u = i / n, x = -150 + u * 1385, y = y0 + Math.sin(u * 6.6 + ph) * A + (x - 540) * tilt, c = Math.cos(u * tw * 6.283 + ph), w = W * (.42 + .58 * Math.abs(c)); P.push([x, y, w, c]); }
   let o = '';
   for (let i = 0; i < n; i++){ const [x1, y1, w1, c1] = P[i], [x2, y2, w2] = P[i + 1]; const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
     const q = [[x1 + nx*w1, y1 + ny*w1], [x2 + nx*w2, y2 + ny*w2], [x2 - nx*w2, y2 - ny*w2], [x1 - nx*w1, y1 - ny*w1]].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
     o += `<polygon points="${q}" fill="${c1 > 0 ? 'url(#pr' + k + ')' : 'url(#pp' + k + ')'}" stroke="${c1 > 0 ? '#FFD60A' : '#FFF7D6'}" stroke-width="2" stroke-linejoin="round"/>`; }
   return `<svg class="cry peel" viewBox="0 0 1085 1543" aria-hidden="true" style="left:0;top:14.33%;width:100%;height:85.67%;overflow:visible"><defs>
-    <pattern id="pr${k}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#FFD60A"/><circle cx="4" cy="4" r="1.8" fill="#EAB900"/><circle cx="11" cy="10" r="1.5" fill="#EDBE00"/><circle cx="6" cy="13" r="1.2" fill="#E3B300"/><circle cx="21" cy="4" r="1.8" fill="#FFF07A"/><circle cx="4" cy="16" r="1.4" fill="#FFF07A"/></pattern>
+    <pattern id="pr${k}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#FFD60A"/><circle cx="2.5" cy="2.5" r="1.1" fill="#EAB900"/><circle cx="7" cy="6.5" r=".9" fill="#EDBE00"/><circle cx="4" cy="8.3" r=".7" fill="#E3B300"/><circle cx="21" cy="4" r="1.8" fill="#FFF07A"/><circle cx="4" cy="16" r="1.4" fill="#FFF07A"/></pattern>
     <pattern id="pp${k}" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#FFF7D6"/><circle cx="5" cy="6" r="2" fill="#F4E7B0"/><circle cx="15" cy="14" r="1.7" fill="#F1E2A3"/><circle cx="17" cy="4" r="1.3" fill="#F6EBBE"/></pattern>
   </defs>${o}</svg>`;
 }
