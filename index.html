@@ -183,7 +183,8 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 .back .logo{position:absolute;inset:14.33% 0 0;display:grid;place-content:center;text-align:center;color:var(--lime);font-size:calc(var(--u)*300);line-height:.8;font-variation-settings:'wdth' 47}
 .slot.sel .front .bg{box-shadow:0 0 0 calc(var(--u)*49) var(--lime),0 calc(var(--u)*40) calc(var(--u)*90) rgba(0,0,0,.45)}
 /* the choice: description + a real radio under every card */
-.vid{cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 16px 9px 13px;min-height:40px;border-radius:999px;border:1px solid rgba(223,254,2,.55);color:var(--lime);font:600 13px/1 Geist,system-ui,sans-serif;text-decoration:none;background:rgba(223,254,2,.06);transition:background .2s,color .2s}.vid svg{width:11px;height:11px;fill:currentColor}.vid:hover,.vid:focus-visible{background:var(--lime);color:var(--ink);outline:none}
+.vid .vs{display:none}
+.vid{white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 16px 9px 13px;min-height:40px;border-radius:999px;border:1px solid rgba(223,254,2,.55);color:var(--lime);font:600 13px/1 Geist,system-ui,sans-serif;text-decoration:none;background:rgba(223,254,2,.06);transition:background .2s,color .2s}.vid svg{width:11px;height:11px;fill:currentColor}.vid:hover,.vid:focus-visible{background:var(--lime);color:var(--ink);outline:none}
 .vm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
 .vm.on{opacity:1;pointer-events:auto}
 .vm figure{margin:0;display:grid;gap:12px;justify-items:center;transform:scale(.94);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -278,6 +279,39 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
     <div class="sheet" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><header><h3 class="nk" id="shT">Válassz játékost</h3><button class="x" type="button" aria-label="Bezárás">×</button></header><div class="pfil" id="shf"></div><div class="sg" id="sg"></div><button class="rm" type="button" id="shrm">Hely ürítése</button></div></div>
   </section>
 <p class="tagline">Magyarország egyetlen minden héten jelentkező Manchester United-del foglalkozó podcastja!</p>
+<style>
+/* desktop / laptop: everything fits the window height, no scrolling */
+@media (min-width:821px){
+  .page{min-height:100svh;padding:18px 16px 104px}
+  .steps{margin-bottom:10px}
+  .q h1{font-size:clamp(22px,min(2.7vw,4.6vh),42px);margin-top:4px}
+  .pwr{margin-top:12px}
+  .stage{margin-top:clamp(14px,2.6vh,28px);min-height:0}
+  .row{--cw:min(17.5vw,250px,calc((100svh - 520px)/1.66))}
+  .row.five{--cw:min(15vw,220px,calc((100svh - 520px)/1.66))}
+  .desc{margin-top:clamp(12px,2vh,24px)}
+  .pick{margin-top:clamp(6px,1.4vh,18px)}
+  .vid{margin-top:clamp(6px,1.2vh,14px)}
+  .page>.tagline{position:fixed;left:0;right:0;bottom:7px;margin:0 auto;max-width:none;white-space:nowrap;z-index:6;font-size:11.5px;line-height:1;pointer-events:none}
+  .vid{white-space:nowrap;max-width:100%}
+  @media (max-height:800px){.vid .vl{display:none}.vid .vs{display:inline}}
+  .bar{padding-bottom:30px}
+  .xi{gap:12px}
+  .xwrap{height:calc(100svh - 410px);min-height:300px}
+  .pitch{width:min(100%,calc((100svh - 410px)*7/9),600px);min-width:0}
+  .pool{position:static;height:100%;max-height:none;box-sizing:border-box}
+  .xhint{font-size:13px}
+  @media (max-height:820px){.xhint{display:none}.xwrap{height:calc(100svh - 370px)}.pitch{width:min(100%,calc((100svh - 370px)*7/9),600px)}}
+  .intro{padding-block:clamp(14px,3.5vh,48px)}
+  .intro h2{font-size:min(10.5vw,168px,14vh)}
+  .intro .lead{margin-top:min(22px,2.4vh);font-size:clamp(15px,min(1.4vw,2.1vh),19px)}
+  .intro ul{margin-top:min(22px,2.4vh)}
+  .intro .cta{margin-top:min(30px,3.2vh)}
+  .intro .pwr{margin-top:min(22px,2.4vh)}
+  .fan{height:min(42vw,560px,62vh)}
+  .fc{--w:min(17vw,240px,26vh)}
+}
+</style>
 </main>
 
 <style>
@@ -579,7 +613,7 @@ function cardHTML(o, i, q){
       <div class="c3"><div class="face front"><div class="bg"><canvas></canvas></div>${q.lemon ? peelSVG(i) : q.mat === 'gold' ? crystals(i) : q.mat === 'venom' ? venom(i) : q.mat === 'venom2' ? venom(i, 1) : ''}${front}</div>
       <div class="face back"><div class="bg"></div><div class="logo nk" aria-hidden="true">Voice<br>of us</div></div></div>
     </div>
-    <p class="desc">${esc(o.d || '')}</p>${o.v ? `<button class="vid" type="button" data-v="${esc(o.v)}" data-t="${esc(label(o) + ' – ' + (o.d || ''))}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>Nézd meg a gólt</button>` : '<span class="novid"></span>'}
+    <p class="desc">${esc(o.d || '')}</p>${o.v ? `<button class="vid" type="button" data-v="${esc(o.v)}" data-t="${esc(label(o) + ' – ' + (o.d || ''))}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg><span class="vl">Nézd meg a gólt</span><span class="vs">Gól</span></button>` : '<span class="novid"></span>'}
     <button class="pick" type="button" tabindex="-1"><i></i><span>${esc(label(o))}</span></button>
   </div>`;
 }
