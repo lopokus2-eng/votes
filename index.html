@@ -702,7 +702,6 @@ function strike(i){
 function select(i, quiet){
   if (!quiet && /venom/.test(Q[qi].mat || '') && answers[qi] !== i) strike(i);
   else if (!quiet && answers[qi] !== i && Q[qi].mat === 'gold') goldBurst(i);
-  else if (!quiet && answers[qi] !== i && Q[qi].mat === 'glitter') redWave(i);
   S.forEach(s => { s.el.classList.toggle('sel', s.i === i); s.el.querySelector('.tilt').setAttribute('aria-checked', s.i === i); });
   answers[qi] = i; save(); $('go').disabled = false; steps();
 }
