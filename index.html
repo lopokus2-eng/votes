@@ -140,6 +140,8 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 .lemon .ph::after{--fade:rgba(255,222,40,.88)}
 .cry.peel{position:absolute;transform:translateZ(calc(var(--u)*30));filter:drop-shadow(0 calc(var(--u)*12) calc(var(--u)*14) rgba(120,90,0,.45))}
 .gold .ph::after{--fade:rgba(176,128,40,.9)}
+.glitter .ph::after{--fade:rgba(120,6,22,.92)}
+.glitter .front .bg::after{box-shadow:inset 0 0 0 calc(var(--u)*13) #E9C3C8}
 .venom .ph::after,.venom2 .ph::after{--fade:rgba(8,8,12,.92)}
 .venom .front .bg::after{box-shadow:inset 0 0 0 calc(var(--u)*13) #2a2c33}
 .venom2 .ph::after{--fade:rgba(16,4,8,.92)}
@@ -449,25 +451,24 @@ void main(){
     c+=exp(-pow((uv.x*.8+uv.y-(.95+uTilt.x*1.1-uTilt.y*.6))*2.4,2.))*.16*vec3(1.,.9,.6);
     c+=g*.14*uH*vec3(1.,.9,.6);
   } else if(uM>1.5){
-    // glitter-dot holo on copper, printed on paper: dense tiny dots, each catching a rainbow colour that drifts with tilt
-    float asp=uR.y/uR.x; vec2 p=vec2(uv.x,uv.y*asp)*56.;
-    vec2 cell=floor(p), o=h2(cell)*.56+.22; float d=length(fract(p)-o);
-    float rs=.2+.16*h1(cell+11.);
-    float dotm=smoothstep(rs,rs-.09,d), halo=smoothstep(rs+.22,rs,d);
-    float k=fract((uv.x*.55+uv.y*.75)*1.15+dot(uTilt,vec2(1.1,.8))+(h1(cell)-.5)*.28+t*.25);
-    vec3 col=mix(spec6(.04+k*.92)*1.9,vec3(1.),.08);
-    float fl=.35+.65*pow(.5+.5*sin(dot(h2(cell+5.)-.5,uTilt)*14.+h1(cell)*6.283+uT*.6),2.);
-    float paper=fbm(uv*vec2(1.,asp)*220.)*.6+fbm(vec2(uv.x*30.,uv.y*asp*380.))*.4;
-    vec3 N=normalize(vec3((fbm(uv*190.+1.)-.5)*.35,(fbm(uv*190.+7.)-.5)*.35,1.)); lights(N,ndl,ndh);
-    vec3 copper=mix(vec3(.56,.37,.31),vec3(.72,.5,.42),fbm(uv*4.+t));
-    copper=mix(copper,spec6(.04+k*.92),.1);
-    c=copper*(.82+.25*ndl);
-    c=mix(c,col*fl,dotm*.95);
-    c+=col*halo*fl*.18;
-    c*=.9+.18*paper;
-    c+=pow(ndh,18.)*.12;
-    c+=(h1(floor(uv*uR)+fract(t))-.5)*.06;
-    c+=g*.14*uH;
+    // red holo shards: tiny angular foil chips (voronoi cells), each tilted its own way – crimson base, gold and lilac flashes
+    float asp=uR.y/uR.x; vec2 p=vec2(uv.x,uv.y*asp)*58.;
+    vec2 ip=floor(p), fp=fract(p); float d1=8., d2=8.; vec2 id=vec2(0.);
+    for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 gg=vec2(x,y); vec2 o=h2(ip+gg)*.85+.07; vec2 r=gg+o-fp; float d=max(abs(r.x)*.9+r.y*.45,abs(r.y)*1.05-r.x*.2); if(d<d1){d2=d1;d1=d;id=ip+gg;}else if(d<d2)d2=d;}
+    float edge=smoothstep(.0,.07,d2-d1);
+    vec2 rn=(h2(id+3.7)-.5)*2.;
+    vec3 N=normalize(vec3(rn*.55,1.)); lights(N,ndl,ndh);
+    float face=pow(max(dot(N,normalize(vec3(-.2+uTilt.x*1.4,.5-uTilt.y*1.4,1.3))),0.),46.);
+    float hu=h1(id+9.1);
+    vec3 base=mix(vec3(.42,.02,.05),vec3(.78,.06,.1),smoothstep(.2,.8,fbm(uv*3.+t)));
+    base=mix(base,vec3(.35,.04,.22),smoothstep(.55,.95,uv.y+fbm(uv*2.-t)*.3)*.6);
+    vec3 fl=hu<.55?vec3(1.,.42,.18):hu<.8?vec3(1.,.82,.38):vec3(.86,.72,1.);
+    c=base*(.45+.5*ndl)*mix(.62,1.,edge);
+    c+=base*.35*step(.72,h1(id+2.3));
+    c+=fl*face*1.25;
+    c+=pow(ndh,30.)*.18*vec3(1.,.6,.5);
+    c+=(h1(floor(uv*uR)+fract(t))-.5)*.05;
+    c+=g*.16*uH*vec3(1.,.55,.45);
   } else {
     // lemon flesh: the user's lemon-slice photo, gently drifting, wet highlights from its own relief
     vec2 w=(uv-.5)*vec2(uR.x/uR.y,1.)*.78+.5+(vec2(fbm(uv*2.+t),fbm(uv*2.-t+3.))-.5)*.025;
