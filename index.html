@@ -637,7 +637,7 @@ function build(){
   const q = Q[qi];
   row.className = 'row on' + (q.o.length > 4 ? ' five' : '') + (q.lemon ? ' lemon' : '') + (q.mat ? ' ' + q.mat : '') + (q.o.some(o => o.d) ? '' : ' nod');
   row.innerHTML = q.o.map((o, i) => cardHTML(o, i, q)).join('');
-  S = [...row.querySelectorAll('.slot')].map((el, i) => ({ el, i, c3: el.querySelector('.c3'), draw: holo(el.querySelector('canvas'), q.lemon ? 1 : q.mat === 'venom2' ? 5 : q.mat === 'venom' ? 4 : q.mat === 'gold' ? 3 : q.mat === 'glitter' ? 2 : 0), tx:0, ty:0, x:0, y:0, hover:0, hv:0, flip:180, show:false }));
+  S = [...row.querySelectorAll('.slot')].map((el, i) => ({ el, i, c3: el.querySelector('.c3'), draw: holo(el.querySelector('canvas'), q.lemon ? 1 : q.mat === 'venom2' ? 5 : q.mat === 'venom' ? 4 : q.mat === 'gold' ? 3 : q.mat === 'glitter' ? 2 : 0), tx:0, ty:0, x:0, y:0, hover:0, hv:0, flip:COARSE ? 0 : 180, show:false }));
   S.forEach(s => {
     const tl = s.el.querySelector('.tilt');
     const mv = (e) => { if (e.pointerType === 'touch' || COARSE) return; const r = tl.getBoundingClientRect(); s.tx = ((e.clientX - r.left)/r.width - .5)*2; s.ty = ((e.clientY - r.top)/r.height - .5)*2; s.hover = 1; };
@@ -666,7 +666,7 @@ function deal(fromPack){
       { opacity:1, offset:.12 },
       { transform:'translate(0,0) scale(1) rotate(0)', opacity:1 }],
       { duration:850, delay:120 + k*110, easing:'cubic-bezier(.2,.8,.25,1)', fill:'backwards' });
-    setTimeout(() => { s.show = true; }, 120 + k*110 + 330);
+    if (COARSE){ s.show = true; s.fl = true; s.el.classList.add('flat'); } else setTimeout(() => { s.show = true; }, 120 + k*110 + 330);
   });
 }
 // gold: a warm glow blooms from the card, gold sparks fly out, the card pops (bounce)
@@ -717,7 +717,7 @@ function leave(dir, then){
   Promise.all(out.map(a => a.finished)).then(then);
 }
 function go(i){ if (i === qi && $('summary').hidden) return; if (i === Q.length) return showXI(); $('xi').hidden = true; $('sheet').hidden = true; const dir = i > qi ? 1 : -1; $('summary').hidden = true; $('bar').classList.add('on'); const run = () => { qi = i; build(); scrollTo({ top:0, behavior:'smooth' }); }; if (row.classList.contains('on') && S.length) leave(dir, run); else run(); }
-$('go').onclick = () => { if (qi === Q.length) return finish(); if (answers[qi] === undefined) return; S[answers[qi]].flip = 360; setTimeout(() => go(qi + 1), 650); };
+$('go').onclick = () => { if (qi === Q.length) return finish(); if (answers[qi] === undefined) return; if (!COARSE) S[answers[qi]].flip = 360; setTimeout(() => go(qi + 1), 650); };
 $('prev').onclick = () => { if (qi) go(qi - 1); };
 function finish(){
   leave(1, () => {
