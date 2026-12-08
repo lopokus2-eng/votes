@@ -51,7 +51,9 @@ body::before{content:"";position:fixed;inset:48.8% 0 0;background:linear-gradien
 .intro .lead{max-width:34em;margin:22px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:#d8dbe6;font-weight:300}
 .intro ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .intro li{border:1px solid #3c4214;background:rgba(27,31,3,.7);color:#e8ebdc;border-radius:999px;padding:7px 14px;font-size:13px;white-space:nowrap}
-.intro .cta{margin-top:30px;min-width:260px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.intro .cta{margin-top:30px;min-width:260px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:5;cursor:pointer}
+.intro{-webkit-user-select:none;user-select:none;cursor:default}
+.intro .fan,.intro::before,.intro::after{pointer-events:none}
 .intro .fine{margin:14px 0 0;font-size:13px;color:#9aa0b3}
 .intro .fine button{background:none;border:0;padding:0;color:#c9cfdf;text-decoration:underline;font:inherit;cursor:pointer}
 .fan{position:relative;height:clamp(300px,42vw,560px)}
@@ -954,7 +956,14 @@ function wireSend(){
 }
 // ---------- intro + privacy ----------
 const intro = $('intro');
-$('start').addEventListener('click', () => { intro.classList.add('out'); setTimeout(() => { intro.hidden = true; if (sent) { $('packWrap').style.display = 'none'; finish(); } else pack.focus(); }, 450); });
+// Safari fallback: if the click lands on something else, still start when the pointer is over the button
+let started = false;
+document.addEventListener('pointerup', (e) => {
+  if (started || intro.hidden || intro.classList.contains('out')) return;
+  const r = $('start').getBoundingClientRect();
+  if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom && e.target !== $('start') && !$('start').contains(e.target)) $('start').click();
+}, true);
+$('start').addEventListener('click', () => { if (started) return; started = true; intro.classList.add('out'); setTimeout(() => { intro.hidden = true; if (sent) { $('packWrap').style.display = 'none'; finish(); } else pack.focus(); }, 450); });
 if (sent) $('start').textContent = 'Megnézem a szavazatom';
 const pvEl = $('pv'); let pvBack = null;
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-privacy]'); if (b) { e.preventDefault(); pvBack = b; pvEl.hidden = false; pvEl.querySelector('.x').focus(); } });
